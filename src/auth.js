@@ -1,9 +1,8 @@
 import { createHash, randomBytes, timingSafeEqual } from 'node:crypto';
+import { createLimiter } from './limiter.js';
 
 const COOKIE = 'session';
 const SESSION_MS = 8 * 60 * 60 * 1000;
-const MAX_FAILURES = 5;
-const LOCK_MS = 15 * 60 * 1000;
 
 const sha256 = (value) => createHash('sha256').update(value).digest();
 
@@ -16,7 +15,7 @@ function readToken(req) {
 }
 
 export function createAuth({ db, adminPassword, now }) {
-  const failures = new Map();
+  const failures = createLimiter({ max: 5, windowMs: 15 * 60 * 1000, now });
   const cookieOptions = {
     httpOnly: true,
     sameSite: 'strict',
@@ -25,21 +24,17 @@ export function createAuth({ db, adminPassword, now }) {
 
   function login(req, res) {
     const time = now().getTime();
-    const record = failures.get(req.ip);
-    if (record && time >= record.until) failures.delete(req.ip);
-    const count = failures.get(req.ip)?.count ?? 0;
-
-    if (count >= MAX_FAILURES) {
+    if (failures.blocked(req.ip)) {
       return res.status(429).json({ error: 'Too many attempts. Try again in 15 minutes.' });
     }
 
     const password = String(req.body?.password ?? '');
     if (!timingSafeEqual(sha256(password), sha256(adminPassword))) {
-      failures.set(req.ip, { count: count + 1, until: time + LOCK_MS });
+      failures.hit(req.ip);
       return res.status(401).json({ error: 'Wrong password.' });
     }
 
-    failures.delete(req.ip);
+    failures.reset(req.ip);
     db.prepare('DELETE FROM sessions WHERE expires_at <= ?').run(time);
 
     // Only a hash of the token is stored, so a leaked database can't be used to log in.

@@ -3,37 +3,69 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Book an appointment</title>
+  <title>Book an appointment · Barber Booking</title>
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+  <link rel="icon" href="favicon.svg">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <main>
-    <h1>Book an appointment</h1>
+  <header class="topbar">
+    <div class="bar">
+      <a class="brand" href="./">Barber Booking</a>
+      <nav>
+        <a href="./" aria-current="page">Book</a>
+        <a href="manage">My booking</a>
+        <a href="admin">Staff</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    <div class="page-head">
+      <div>
+        <h1>Book an appointment</h1>
+        <p>Choose a shop, a service and a time. No account needed.</p>
+      </div>
+    </div>
 
-    <form id="booking-form">
-      <label for="service">Service</label>
-      <select id="service" required></select>
+    <form id="booking-form" class="booking-grid">
+      <div>
+        <section class="card">
+          <h2><span class="step">1</span>Shop</h2>
+          <div id="map" class="map"></div>
+          <div id="shops" class="choices" role="radiogroup" aria-label="Shop"></div>
+        </section>
+        <section class="card">
+          <h2><span class="step">2</span>Service</h2>
+          <div id="services" class="choices" role="radiogroup" aria-label="Service"></div>
+        </section>
+        <section class="card">
+          <h2><span class="step">3</span>Barber</h2>
+          <div id="barbers" class="chips" role="radiogroup" aria-label="Barber"></div>
+        </section>
+        <section class="card">
+          <h2><span class="step">4</span>Date and time</h2>
+          <div id="dates" class="chips scroll" role="radiogroup" aria-label="Next two weeks"></div>
+          <label class="field group-label">Or pick another date <input id="date" type="date"></label>
+          <div id="slots"></div>
+        </section>
+        <section class="card">
+          <h2><span class="step">5</span>Your details</h2>
+          <label class="field">Name <input id="name" autocomplete="name" minlength="2" maxlength="80" required></label>
+          <label class="field">Phone number <input id="phone" type="tel" autocomplete="tel" maxlength="20" required></label>
+        </section>
+      </div>
 
-      <label for="date">Date</label>
-      <input id="date" type="date" required>
-
-      <fieldset>
-        <legend>Time</legend>
-        <div id="slots" class="slots"></div>
-      </fieldset>
-
-      <label for="name">Your name</label>
-      <input id="name" autocomplete="name" minlength="2" maxlength="80" required>
-
-      <label for="phone">Phone number</label>
-      <input id="phone" type="tel" autocomplete="tel" maxlength="20" required>
-
-      <button type="submit">Book</button>
+      <aside class="card summary">
+        <h2>Your booking</h2>
+        <div id="summary"></div>
+        <button type="submit" class="wide">Confirm booking</button>
+        <p id="message" role="status"></p>
+      </aside>
     </form>
 
-    <p id="message" role="status"></p>
-    <p><a href="admin">Staff login</a></p>
+    <section id="confirmation" class="card narrow" hidden></section>
   </main>
+  <script src="vendor/leaflet/leaflet.js"></script>
   <script type="module" src="booking.js"></script>
 </body>
 </html>

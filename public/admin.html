@@ -3,33 +3,74 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Staff: bookings</title>
+  <title>Staff · Barber Booking</title>
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+  <link rel="icon" href="favicon.svg">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <main>
-    <h1>Bookings</h1>
-
-    <form id="login-form" hidden>
-      <label for="password">Password</label>
-      <input id="password" type="password" autocomplete="current-password" required>
-      <button type="submit">Log in</button>
+  <header class="topbar">
+    <div class="bar">
+      <a class="brand" href="./">Barber Booking</a>
+      <nav>
+        <a href="./">Book</a>
+        <a href="manage">My booking</a>
+        <a href="admin" aria-current="page">Staff</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    <form id="login-form" class="card narrow" hidden>
+      <h1>Staff login</h1>
+      <label class="field">Password <input id="password" type="password" autocomplete="current-password" required></label>
+      <button type="submit" class="wide">Log in</button>
     </form>
 
     <section id="dashboard" hidden>
-      <label for="day">Date</label>
-      <input id="day" type="date">
-      <div class="actions">
-        <button id="day-off" type="button"></button>
-        <button id="logout" type="button" class="secondary">Log out</button>
+      <div class="page-head">
+        <h1>Dashboard</h1>
+        <div class="toolbar">
+          <label>Shop <select id="shop"></select></label>
+          <button id="logout" type="button" class="secondary">Log out</button>
+        </div>
       </div>
-      <p id="day-status"></p>
-      <ul id="bookings"></ul>
+
+      <div id="tiles" class="tiles"></div>
+
+      <section class="card">
+        <h2>Shops</h2>
+        <div id="map" class="map"></div>
+      </section>
+
+      <section class="card">
+        <div id="tabs" class="tabs" role="tablist">
+          <button type="button" role="tab" data-view="calendar">Calendar</button>
+          <button type="button" role="tab" data-view="upcoming">Upcoming</button>
+          <button type="button" role="tab" data-view="past">Past</button>
+          <button type="button" role="tab" data-view="cancelled">Cancelled</button>
+        </div>
+
+        <div id="calendar-view">
+          <div class="toolbar">
+            <button id="previous" type="button" class="secondary">‹ Previous</button>
+            <strong id="week-label"></strong>
+            <button id="next" type="button" class="secondary">Next ›</button>
+          </div>
+          <div id="legend" class="legend"></div>
+          <div id="calendar" class="calendar"></div>
+          <div id="details" class="details" hidden></div>
+        </div>
+
+        <div id="list-view" hidden>
+          <label class="field">Search <input id="search" type="search" placeholder="Name, phone or code"></label>
+          <div id="list" class="table-wrap"></div>
+        </div>
+      </section>
     </section>
 
     <p id="message" role="status"></p>
-    <p><a href="./">Back to the booking page</a></p>
   </main>
+  <script src="vendor/leaflet/leaflet.js"></script>
   <script type="module" src="admin.js"></script>
 </body>
 </html>

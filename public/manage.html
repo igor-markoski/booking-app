@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My booking · Barber Booking</title>
+  <link rel="icon" href="favicon.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="bar">
+      <a class="brand" href="./">Barber Booking</a>
+      <nav>
+        <a href="./">Book</a>
+        <a href="manage" aria-current="page">My booking</a>
+        <a href="admin">Staff</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    <form id="lookup-form" class="card narrow">
+      <h1>My booking</h1>
+      <p class="muted">Enter the code you got when booking to see or cancel it.</p>
+      <label class="field">Booking code <input id="code" autocomplete="off" maxlength="8" required></label>
+      <label class="field">Phone number <input id="phone" type="tel" autocomplete="tel" maxlength="20" required></label>
+      <button type="submit" class="wide">Find booking</button>
+      <p id="message" role="status"></p>
+    </form>
+    <section id="result" class="card narrow" hidden></section>
+  </main>
+  <script type="module" src="manage.js"></script>
+</body>
+</html>

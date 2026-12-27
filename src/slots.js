@@ -56,3 +56,8 @@ export function findFreeSlots({ open, close, duration, step, taken, after = -1 }
   }
   return slots;
 }
+
+// The Monday of the week that contains the date.
+export function weekStart(date) {
+  return addDays(date, -((weekday(date) + 6) % 7));
+}
