@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Staff: bookings</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>Bookings</h1>
+
+    <form id="login-form" hidden>
+      <label for="password">Password</label>
+      <input id="password" type="password" autocomplete="current-password" required>
+      <button type="submit">Log in</button>
+    </form>
+
+    <section id="dashboard" hidden>
+      <label for="day">Date</label>
+      <input id="day" type="date">
+      <div class="actions">
+        <button id="day-off" type="button"></button>
+        <button id="logout" type="button" class="secondary">Log out</button>
+      </div>
+      <p id="day-status"></p>
+      <ul id="bookings"></ul>
+    </section>
+
+    <p id="message" role="status"></p>
+    <p><a href="./">Back to the booking page</a></p>
+  </main>
+  <script type="module" src="admin.js"></script>
+</body>
+</html>
